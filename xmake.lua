@@ -54,7 +54,10 @@ target("soff_ffi")
     end
 
 if has_config("ida_plugin") then
-    local ida_sdk = path.join("$(projectdir)", get_config("ida_sdk"))
+    -- Resolve against the real project directory: "$(projectdir)" is expanded
+    -- only when a flag reaches the compiler, so probing with it (ida_libdir
+    -- below) never finds a directory.
+    local ida_sdk = path.join(os.projectdir(), get_config("ida_sdk"))
 
     -- SDK 9.4 renamed the prebuilt library directories (e.g. x64_linux_gcc_64
     -- became x64_linux_64); pick whichever exists in the selected SDK.
