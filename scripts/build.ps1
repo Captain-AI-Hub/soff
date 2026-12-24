@@ -2,7 +2,7 @@ param(
     [ValidateSet("release", "debug")]
     [string]$Mode = "release",
     [switch]$IdaPlugin,
-    [string]$IdaSdk = "ida-sdk-94-main/src",
+    [string]$IdaSdk = "ida-sdk-95-main/src",
     [switch]$SkipSoff,
     [switch]$SkipDesktop,
     [string]$DesktopBundles = ""
@@ -59,6 +59,9 @@ function Copy-SoffFfiToDesktop {
 }
 
 if (-not $SkipSoff) {
+    if ($IdaPlugin -and -not (Test-Path (Join-Path $RepoRoot "$IdaSdk/include/pro.h"))) {
+        throw "IDA SDK not found at $IdaSdk; run scripts/fetch-ida-sdk.sh first or pass -IdaSdk PATH."
+    }
     $configArgs = @("config", "-y", "-m", $Mode)
     if ($IdaPlugin) {
         $configArgs += @("--ida_plugin=y", "--ida_sdk=$IdaSdk")

@@ -1,15 +1,23 @@
-// Compatibility shims between IDA SDK 9.3 and 9.4.
+// Compatibility shims for IDA SDK 9.3, 9.4 and 9.5.
 //
 // SDK 9.4 deprecates the func_t*-based accessors (get_func, getn_func,
 // get_next_func, func_item_iterator_t, qflow_chart_t, decompile_func,
 // get_func_cmt, set_func_cmt, update_func, get_sourcefile, gen_microcode)
 // in favor of ea-based APIs. All plugin call sites go through these helpers
-// so both SDKs build warning-free.
+// so every supported SDK builds warning-free.
 
+// SDK 9.4 or later: the ea-based function and decompiler APIs are available.
 #if defined(IDA_SDK_VERSION) && IDA_SDK_VERSION >= 940
 #define SOFF_IDA_SDK_94 1
 #else
 #define SOFF_IDA_SDK_94 0
+#endif
+
+// SDK 9.5 or later: decompilation is additionally gated by the license.
+#if defined(IDA_SDK_VERSION) && IDA_SDK_VERSION >= 950
+#define SOFF_IDA_SDK_95 1
+#else
+#define SOFF_IDA_SDK_95 0
 #endif
 
 // Everything the exporter needs from a function, without holding a func_t*.
@@ -159,6 +167,18 @@ mba_t* soff_gen_microcode(ea_t func_ea, hexrays_failure_t* failure)
 #endif
 }
 
+// SDK 9.5 also gates decompilation on the license, not just on the decompiler
+// plugin being loaded; ask it directly so an unusable decompiler is reported
+// once up front instead of failing for every function.
+bool soff_is_decompiler_usable()
+{
+#if SOFF_IDA_SDK_95
+    return is_decompiler_usable();
+#else
+    return true;
+#endif
+}
+
 #if SOFF_IDA_SDK_94
 using SoffFlowChart = qflow_chart_ea_t;
 using SoffItemIterator = function_item_iterator_t;
@@ -185,7 +205,7 @@ SoffItemIterator soff_make_item_iterator(const FuncInfo& function)
 #endif
 }
 
-// hook_to_notification_point has no replacement as of SDK 9.4 (IDAPython's own
+// hook_to_notification_point has no replacement as of SDK 9.5 (IDAPython's own
 // binding still forwards to it); suppress the deprecation warning locally
 // instead of pretending a successor API exists.
 bool soff_hook_ui_notifications(hook_cb_t* callback, void* user_data)

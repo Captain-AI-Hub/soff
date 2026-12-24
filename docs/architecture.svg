@@ -8,7 +8,7 @@
     <text x="70" y="122" fill="#0f172a">IDA plugin shell</text>
     <rect x="280" y="80" width="180" height="70" rx="6"/>
     <text x="317" y="112" fill="#0f172a">IDA adapter</text>
-    <text x="307" y="132" fill="#0f172a">SDK 9.3 boundary</text>
+    <text x="307" y="132" fill="#0f172a">IDA SDK boundary</text>
     <rect x="520" y="80" width="180" height="70" rx="6"/>
     <text x="560" y="112" fill="#0f172a">snapshot</text>
     <text x="553" y="132" fill="#0f172a">feature model</text>

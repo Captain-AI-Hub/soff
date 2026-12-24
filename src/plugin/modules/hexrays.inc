@@ -248,7 +248,7 @@ std::string type_declaration(ea_t ea)
 bool initialize_hexrays()
 {
     if (init_hexrays_plugin()) {
-        return true;
+        return soff_is_decompiler_usable();
     }
 
     std::string decompiler_plugin = "hexrays";
@@ -258,7 +258,7 @@ bool initialize_hexrays()
     if (load_plugin(decompiler_plugin.c_str()) == nullptr) {
         return false;
     }
-    return init_hexrays_plugin();
+    return init_hexrays_plugin() && soff_is_decompiler_usable();
 }
 
 std::string plain_pseudocode_line(const simpleline_t& source_line)

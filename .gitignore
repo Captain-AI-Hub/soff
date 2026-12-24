@@ -49,5 +49,9 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
+# IDA SDK snapshots (downloaded by scripts/fetch-ida-sdk.sh)
+/ida-sdk-95-main/
+/.ida-sdk-download/
+
 # Package cache
 packages/

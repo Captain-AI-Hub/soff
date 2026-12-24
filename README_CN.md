@@ -8,7 +8,7 @@
 
 | 组件 | 说明 |
 |------|------|
-| `soff.dll` / `.so` / `.dylib` | IDA Pro 插件 (IDA 9.0+) |
+| `soff.dll` / `.so` / `.dylib` | IDA Pro 插件（默认基于 IDA SDK 9.5 构建） |
 | `soff_cli` | 命令行差异工具 |
 | `soff-desktop` | 独立结果查看器 (Tauri 应用) |
 | `soff-mcp` | Model Context Protocol 服务：`soff_cli mcp` 提供 stdio 版，桌面应用可启动 HTTP 版 |
@@ -224,6 +224,17 @@ xmake build -y
 
 # 桌面应用
 cd desktop && bun install && bun run tauri build
+```
+
+插件默认基于 IDA SDK 9.5 构建。SDK 不入库：先运行 `sh scripts/fetch-ida-sdk.sh`
+（Windows 用 Git Bash）把固定版本的快照下载到 `ida-sdk-95-main/`，CI 会自动执行
+这一步。请使用与你的 IDA 版本一致的 SDK；如需面向旧版 IDA，请改用仓库内置的
+9.3 或 9.4 SDK：
+
+```bash
+xmake config --ida_plugin=y --ida_sdk=ida-sdk-94-main/src -y
+# 或：sh scripts/build.sh --ida-plugin --ida-sdk ida-sdk-94-main/src
+# 或：pwsh scripts/build.ps1 -IdaPlugin -IdaSdk ida-sdk-94-main/src
 ```
 
 也可以使用一键构建脚本。脚本会先构建 Soff，把 `soff_ffi` 复制到 Tauri

@@ -5,7 +5,7 @@
     "entryPoint": "soff",
     "categories": ["diffing-and-matching"],
     "logoPath": "docs/architecture.svg",
-    "idaVersions": "9.3",
+    "idaVersions": "9.5",
     "description": "C++ rewrite skeleton for a Diaphora-like IDA diffing plugin.",
     "version": "0.3.5"
   }

@@ -50,6 +50,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Fetch IDA SDK
+        if: matrix.plugin_name != ''
+        shell: bash
+        run: sh scripts/fetch-ida-sdk.sh
+
       - name: Install xmake
         uses: xmake-io/github-action-setup-xmake@v1
         with:

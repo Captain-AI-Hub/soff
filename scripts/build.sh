@@ -3,7 +3,7 @@ set -eu
 
 MODE="release"
 IDA_PLUGIN=0
-IDA_SDK="ida-sdk-94-main/src"
+IDA_SDK="ida-sdk-95-main/src"
 SKIP_SOFF=0
 SKIP_DESKTOP=0
 DESKTOP_BUNDLES=""
@@ -41,7 +41,7 @@ Usage: scripts/build.sh [options]
 Options:
   --mode release|debug    Build mode, default: release
   --ida-plugin           Also build soff_ida
-  --ida-sdk PATH         IDA SDK src path, default: ida-sdk-94-main/src
+  --ida-sdk PATH         IDA SDK src path, default: ida-sdk-95-main/src
   --skip-soff            Skip xmake build
   --skip-desktop         Skip desktop build
   --desktop-bundles LIST Build specific Tauri bundles, e.g. deb, nsis, dmg
@@ -93,6 +93,10 @@ copy_soff_ffi_to_desktop() {
 if [ "$SKIP_SOFF" -eq 0 ]; then
   cd "$REPO_ROOT"
   if [ "$IDA_PLUGIN" -eq 1 ]; then
+    if [ ! -f "$REPO_ROOT/$IDA_SDK/include/pro.h" ]; then
+      echo "IDA SDK not found at $IDA_SDK; run scripts/fetch-ida-sdk.sh first or pass --ida-sdk PATH." >&2
+      exit 1
+    fi
     run xmake config -y -m "$MODE" --ida_plugin=y "--ida_sdk=$IDA_SDK"
     run xmake require -y
     for target in soff_cli soff_smoke soff_ffi soff_ida; do

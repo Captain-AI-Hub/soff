@@ -5,9 +5,9 @@ set_languages("cxx17")
 add_requires("boost", {configs = {header_only = true}})
 
 option("ida_sdk")
-    set_default("ida-sdk-94-main/src")
+    set_default("ida-sdk-95-main/src")
     set_showmenu(true)
-    set_description("Path to the IDA SDK src directory (9.3 or 9.4)")
+    set_description("Path to the IDA SDK src directory (9.3, 9.4 or 9.5)")
 
 option("ida_plugin")
     set_default(false)

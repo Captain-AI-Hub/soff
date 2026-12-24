@@ -10,7 +10,7 @@ High-performance binary diff engine for IDA Pro. Exports function features from 
 
 | Component | Description |
 |-----------|-------------|
-| `soff.dll` / `.so` / `.dylib` | IDA Pro plugin (IDA 9.0+) |
+| `soff.dll` / `.so` / `.dylib` | IDA Pro plugin (built against IDA SDK 9.5 by default) |
 | `soff_cli` | Command-line diff tool |
 | `soff-desktop` | Standalone result viewer (Tauri app) |
 | `soff-mcp` | Model Context Protocol server: stdio via `soff_cli mcp`, or HTTP launched from the desktop app |
@@ -206,6 +206,18 @@ xmake build -y
 
 # Desktop app
 cd desktop && bun install && bun run tauri build
+```
+
+The plugin is built against IDA SDK 9.5 by default. The SDK is not committed:
+run `sh scripts/fetch-ida-sdk.sh` once to download the pinned snapshot into
+`ida-sdk-95-main/` (CI does this automatically). Build against the SDK that
+matches your IDA version; to target an older IDA, select the vendored 9.3 or
+9.4 SDK:
+
+```bash
+xmake config --ida_plugin=y --ida_sdk=ida-sdk-94-main/src -y
+# or: sh scripts/build.sh --ida-plugin --ida-sdk ida-sdk-94-main/src
+# or: pwsh scripts/build.ps1 -IdaPlugin -IdaSdk ida-sdk-94-main/src
 ```
 
 One-command build scripts are also available. They build Soff, copy `soff_ffi`
